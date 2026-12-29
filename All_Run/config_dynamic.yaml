@@ -7,7 +7,7 @@
 # ── Computer-specific path templates ─────────────────────────────────────────
 computers:
   laptop:
-    user_home: "/Users/jdp2019"
+    user_home: "/Users/jdprest"
     onedrive_path: "Library/CloudStorage/OneDrive-Emory"
     figures_path: "Outputs/Figures"
 

@@ -109,7 +109,8 @@ test <- raw_pared %>%
     location_of_irrigation = stringr::str_to_title(location_of_irrigation),
     location_of_irrigation = factor(location_of_irrigation)
   ) %>%
-  select(number, active_bleeding, age, sex, iss, mechanism, pulm_contusion, pulmonary_laceration, iph, ais_chest, aast_lung_grade, location_of_irrigation, ems_to_ti_calc, ems_to_vessel_procedure_or_dx_calc, vascular_injury_procedure, total_htx_volume, irrigation_volume, failed_thoracic_irrigation, had_a_vats_thor_despite)
+  select(number, active_bleeding, age, sex, iss, mechanism, pulm_contusion, pulmonary_laceration, iph, ais_chest, aast_lung_grade, location_of_irrigation, ems_to_ti_calc, ems_to_vessel_procedure_or_dx_calc, vascular_injury_procedure, total_htx_volume, irrigation_volume, failed_thoracic_irrigation, had_a_vats_thor_despite) |>
+  arrange(number)
   # filter(is.na(major_chest_vascular_injury)) %>%
   print(test, n = Inf)
 #+ 2.2: Deduplicate Bilateral Records
@@ -141,42 +142,32 @@ test_dedup <- test_dedup %>%
   ) %>%
   select(-vascular_injury_procedure)
 #* 3: Descriptive Analysis
-#+ 3.1: Run TernG
-descriptive_norm <- ternG(
-  data = test_dedup,
-  group_var = "active_bleeding",
-  consider_normality = TRUE,
-  open_doc = FALSE
+#+ 3.1: Build Table 1
+# Two sections: Demographics and Injury Details; Thoracic Irrigation Details.
+# All continuous variables as median [IQR]. See R/Utilities/Analysis/build_table1.R.
+table1 <- build_table1(test_dedup)
+write.xlsx(table1, file.path(config$paths$tables, "Table1_descriptive.xlsx"), overwrite = TRUE)
+#+ 3.2: Export Table 1 to Word with footnotes
+# variable_footnote appends the symbols in order (*, then †) and prints the definitions below the table.
+# "A|B" gives both section headers the same * symbol.
+table1_footnotes <- c(
+  "Demographics and Injury Details|Thoracic Irrigation Details" = paste(
+    "There were a total of 92 patients who met inclusion criteria, but two patients had bilateral LPIs,",
+    "thus leading to a total of 94 LPIs in the cohort. Patient-level factors (Age, Sex, Injury Severity Score,",
+    "Mechanism, and Injury to Irrigation Time) were calculated for the 92 total patients in the dataset.",
+    "However, values for the remaining variables were calculated considering each LPI as an individual observation."
+  ),
+  "Injury to Irrigation Time (min)" =
+    "Defined as minutes from emergency medical services activation to thoracic irrigation."
 )
-#+ 3.2: Clean Table
-headers <- c(
-  "Cohort Features and Demographics*",
-  "Injury Characteristics",
-  "Thoracic Injuries",
-  "Chest Abbreviated Injury Scale",
-  "AAST Organ Injury Scale (Lung)",
-  "Thoracic Irrigation Features"
+ternStyle(
+  tbl               = table1,
+  filename          = file.path(config$paths$tables, "Table1_descriptive.docx"),
+  subheader_rows    = table1_sections,
+  table_caption     = "Table 1. Descriptive characteristics of all included patients.",
+  variable_footnote = table1_footnotes,
+  open_doc          = FALSE
 )
-descriptive_norm_fixed <- descriptive_norm %>%
-  mutate(.section = ifelse(Variable %in% headers, Variable, NA_character_)) %>%
-  tidyr::fill(.section) %>%
-  mutate(
-    # For rows that are just a number under the AIS/AAST sections, add a clean label
-    Variable = case_when(
-      .section == "Chest Abbreviated Injury Scale" & str_detect(Variable, "^\\s*\\d+\\s*$") ~
-        paste0("AIS chest: ", str_trim(Variable)),
-      .section == "AAST Organ Injury Scale (Lung)" & str_detect(Variable, "^\\s*\\d+\\s*$") ~
-        paste0("AAST lung grade: ", str_trim(Variable)),
-      TRUE ~ Variable
-    ),
-    # Remove any leftover original prefixes that ternG added (prevents "ais_chest: AIS chest: 3")
-    Variable = str_replace(Variable, "^ais_chest:\\s*", ""),
-    Variable = str_replace(Variable, "^aast_lung_grade:\\s*", "")
-  ) %>%
-  select(-.section)
-#+ 3.4: Export Table
-table_disp <- build_descriptive_table(descriptive_norm_fixed, n_total = 122, n_met = 92)
-write.xlsx(table_disp, file.path(config$paths$tables, "descriptive_table.xlsx"), overwrite = TRUE)
 str(test_dedup)
 #* 4: Outcome Rates
 #+ 4.1: Failed TI and VATS rates in final cohort
@@ -190,5 +181,3 @@ cat(sprintf("Had VATS Despite TI        : %d / %d (%.1f%%)\n", n_vats,   n_pts, 
 cat("\n─── Median Volumes (test_dedup, all patients) ───\n")
 cat(sprintf("Median HTX Volume       : %.0f cc\n", median(test_dedup$total_htx_volume,  na.rm = TRUE)))
 cat(sprintf("Median Irrigation Volume: %.0f cc\n", median(test_dedup$irrigation_volume, na.rm = TRUE)))
-
-

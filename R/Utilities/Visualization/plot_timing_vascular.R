@@ -102,6 +102,22 @@ plot_timing_vascular <- function(data,
     TRUE           ~ paste0(round(hr_breaks / 24, 1), "d")
   )
 
+  #- Explicit x range (data span padded ~1.3x each side on the log scale, no extra
+  #- expansion) so the panel's left edge is a known value for the row labels
+  x_rng <- range(c(df$ti_hr, df_segs$vasc_hr), na.rm = TRUE)
+  x_lim <- c(x_rng[1] / 1.3, x_rng[2] * 1.3)
+
+  #- Margin label beside a row of marks (right-aligned, 6 pt left of the panel edge).
+  #- Positions are in data units (hours): ggplot applies the log10 transform itself.
+  row_label <- function(label, y, size_mm, family) {
+    ggplot2::annotation_custom(
+      grid::textGrob(label, x = grid::unit(1, "npc") - grid::unit(6, "pt"), hjust = 1, vjust = 0.5,
+                     gp = grid::gpar(fontsize = size_mm * ggplot2::.pt, fontface = "italic",
+                                     fontfamily = family, col = "#444444", lineheight = 0.9)),
+      xmin = x_lim[1] / 10, xmax = x_lim[1], ymin = y - 0.01, ymax = y + 0.01   # a non-zero box ending at the panel edge (a zero-size viewport errors)
+    )
+  }
+
   p <- ggplot2::ggplot() +
     #_ Non-vascular patients
     ggplot2::geom_point(
@@ -136,6 +152,8 @@ plot_timing_vascular <- function(data,
       trans   = "log10",
       breaks  = hr_breaks,
       labels  = hr_labels,
+      limits  = x_lim,
+      expand  = c(0, 0),
       name    = "Time from EMS Arrival (log scale)"
     ) +
     ggplot2::scale_color_manual(
@@ -161,6 +179,13 @@ plot_timing_vascular <- function(data,
       hjust = -0.1, size = sz_label + 1.5,
       color = "#444444", fontface = "bold", family = base_family
     ) +
+    #_ Row labels: name each mark row in the left margin, beside it. annotation_custom
+    #_ because annotate(x = -Inf) is dropped on a log scale; xmin = xmax = -Inf pins the
+    #_ grob to the panel's left edge, and clip = "off" lets it draw in the margin.
+    row_label(if (version >= 1) "Vascular injury\ndx / intervention" else "", y = 0.65,
+              size_mm = sz_label, family = base_family) +
+    row_label("Thoracic\nirrigation", y = 0,
+              size_mm = sz_label, family = base_family) +
     ggplot2::labs() +
     ggplot2::theme_classic(base_size = sz_text, base_family = base_family) +
     ggplot2::theme(
@@ -179,7 +204,7 @@ plot_timing_vascular <- function(data,
       legend.title       = ggplot2::element_text(size = sz_text - 1, face = "bold"),
       panel.grid.major.x = ggplot2::element_line(color = "#e8e8e8", linewidth = 0.4),
       panel.grid.minor.x = ggplot2::element_blank(),
-      plot.margin        = ggplot2::margin(8, 12, 8, 60, unit = "pt")
+      plot.margin        = ggplot2::margin(8, 12, 8, if (for_slides) 95 else 75, unit = "pt")   # left room for the row labels
     )
 
   return(p)

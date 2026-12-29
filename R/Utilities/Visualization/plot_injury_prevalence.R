@@ -92,7 +92,7 @@ plot_injury_prevalence <- function(data,
       color    = "black"
     ) +
     scale_y_continuous(
-      limits = c(0, 105),
+      limits = c(0, 110),
       breaks = seq(0, 100, 25),
       expand = expansion(mult = c(0, 0))
     ) +

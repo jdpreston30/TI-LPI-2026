@@ -107,7 +107,9 @@ plot_ordinal_distribution <- function(data,
       color    = "black"
     ) +
     scale_y_continuous(
-      limits = c(0, max(plot_data$pct) * 1.18),
+      # Fixed 0–100% axis (same as plot_injury_prevalence) so tick labels have
+      # the same width and side-by-side panels keep matching y-title spacing
+      limits = c(0, 110),
       breaks = seq(0, 100, 25),
       expand = expansion(mult = c(0, 0))
     ) +

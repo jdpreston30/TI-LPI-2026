@@ -143,3 +143,72 @@ sy <- function(top_space, bottom_space, current_y, dpi = 300) {
   invisible(new_y)
 }
 
+#+ Figure assembly helpers (ported from SLAM-longitudinal-2026)
+#' Transparent layout slot
+#'
+#' An empty, invisible ggplot that holds a cell in a patchwork grid so the real
+#' panels keep their size instead of stretching to fill the page. Unlike
+#' patchwork::plot_spacer(), it receives an auto-tag, so use plot_spacer() for
+#' slots that should NOT be lettered.
+#'
+#' @return A ggplot object with no visible content.
+#' @export
+fig_slot <- function() {
+  ggplot2::ggplot() +
+    ggplot2::theme_void() +
+    ggplot2::theme(plot.background = ggplot2::element_rect(fill = NA, colour = NA))
+}
+#' Labelled placeholder panel
+#'
+#' Grey italic text in an empty frame, for panels not built yet. Lets a figure
+#' render with its final geometry before every panel exists.
+#'
+#' @param label Character. Text to show (default "Coming soon").
+#' @return A ggplot object.
+#' @export
+create_placeholder <- function(label = "Coming soon") {
+  ggplot2::ggplot() +
+    ggplot2::annotate("text", x = 0.5, y = 0.5, label = label,
+                      size = 4, colour = "grey60", fontface = "italic") +
+    ggplot2::scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    ggplot2::scale_y_continuous(limits = c(0, 1), expand = c(0, 0)) +
+    ggplot2::labs(x = NULL, y = NULL) +
+    ggplot2::theme_void() +
+    ggplot2::theme(panel.border = ggplot2::element_rect(colour = "grey80", fill = NA, linewidth = 0.4))
+}
+#' Add a figure title and 0.5" page margins to a patchwork figure
+#'
+#' Bold all-caps title centred over the layout, with 0.5" margins on all sides
+#' of an 8.5 x 11 page. Apply as the last step before placing on the canvas.
+#'
+#' @param fig A patchwork (or ggplot2) object.
+#' @param label Character. Figure label, e.g. "Figure 2". Coerced to all caps.
+#' @param size Title font size in pt (default 12).
+#' @param tag_size Panel letter size in pt (default 12).
+#' @return The figure with the annotation applied.
+#' @export
+label_figure <- function(fig, label, size = 12, tag_size = 12) {
+  fig + patchwork::plot_annotation(
+    title      = toupper(label),
+    tag_levels = "A",
+    theme = ggplot2::theme(
+      plot.margin = ggplot2::margin(0.5, 0.5, 0.5, 0.5, "in"),
+      plot.title  = ggplot2::element_text(face = "bold", size = size, hjust = 0.5,
+                                          family = "Arial", margin = ggplot2::margin(b = 8))
+    )
+  ) &
+    ggplot2::theme(plot.tag = ggplot2::element_text(face = "bold", size = tag_size, family = "Arial"))
+}
+#' Place a figure on an 8.5 x 11 in canvas
+#'
+#' Draws a finished patchwork onto a letter-size cowplot canvas (coordinates in
+#' inches, origin bottom-left), so floated elements (cowplot::draw_label,
+#' draw_grob, draw_plot) can be added at typed page positions.
+#'
+#' @param fig A patchwork or ggplot2 object.
+#' @return A cowplot ggdraw object.
+#' @export
+fig_canvas <- function(fig) {
+  cowplot::ggdraw(xlim = c(0, 8.5), ylim = c(0, 11)) +
+    cowplot::draw_plot(fig, x = 0, y = 0, width = 8.5, height = 11)
+}

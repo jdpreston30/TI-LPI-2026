@@ -49,7 +49,8 @@
       "NeedsCompilation": "no",
       "Author": "Achim Zeileis [aut, cre] (<https://orcid.org/0000-0003-0918-3766>), Yves Croissant [aut]",
       "Maintainer": "Achim Zeileis <Achim.Zeileis@R-project.org>",
-      "Repository": "CRAN"
+      "Repository": "RSPM",
+      "Encoding": "UTF-8"
     },
     "MASS": {
       "Package": "MASS",
@@ -274,7 +275,8 @@
       "NeedsCompilation": "yes",
       "Author": "Dirk Eddelbuettel [aut, cre] (ORCID: <https://orcid.org/0000-0001-6419-907X>), Romain Francois [aut] (ORCID: <https://orcid.org/0000-0002-2444-4226>), Doug Bates [aut] (ORCID: <https://orcid.org/0000-0001-8316-9503>), Binxiang Ni [aut], Conrad Sanderson [aut] (ORCID: <https://orcid.org/0000-0002-0049-4501>)",
       "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
-      "Repository": "CRAN"
+      "Repository": "RSPM",
+      "Encoding": "UTF-8"
     },
     "RcppEigen": {
       "Package": "RcppEigen",
@@ -311,7 +313,8 @@
       "NeedsCompilation": "yes",
       "Author": "Doug Bates [aut] (<https://orcid.org/0000-0001-8316-9503>), Dirk Eddelbuettel [aut, cre] (<https://orcid.org/0000-0001-6419-907X>), Romain Francois [aut] (<https://orcid.org/0000-0002-2444-4226>), Yixuan Qiu [aut] (<https://orcid.org/0000-0003-0109-6692>), Authors of Eigen [cph] (Authorship and copyright in included Eigen library as detailed in inst/COPYRIGHTS)",
       "Maintainer": "Dirk Eddelbuettel <edd@debian.org>",
-      "Repository": "CRAN"
+      "Repository": "RSPM",
+      "Encoding": "UTF-8"
     },
     "Rdpack": {
       "Package": "Rdpack",
@@ -416,21 +419,19 @@
     },
     "TernTables": {
       "Package": "TernTables",
-      "Version": "1.7.0",
-      "Source": "GitHub",
+      "Version": "1.8.0",
+      "Source": "Repository",
       "Type": "Package",
       "Title": "Automated Statistical Analysis and Table Generation for Biomedical Research",
-      "Authors@R": "c( person(\"Joshua D.\", \"Preston\", email = \"joshua.preston@emory.edu\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0001-9834-3017\")), person(\"Helen\", \"Abadiotakis\", role = \"aut\", comment = c(ORCID = \"0009-0002-8268-927X\")), person(\"Ailin\", \"Tang\", role = \"aut\", comment = c(ORCID = \"0009-0007-8715-1678\")), person(\"Clayton J.\", \"Rust\", role = \"aut\", comment = c(ORCID = \"0000-0001-5929-0733\")), person(\"Joshua L.\", \"Chan\", role = \"aut\", comment = c(ORCID = \"0000-0001-7220-561X\")) )",
+      "Authors@R": "c( person(\"Joshua D.\", \"Preston\", email = \"joshua.preston@emory.edu\", role = c(\"aut\", \"cre\"), comment = c(ORCID = \"0000-0001-9834-3017\")), person(\"Helen\", \"Abadiotakis\", role = \"aut\", comment = c(ORCID = \"0009-0002-8268-927X\")), person(\"Ailin\", \"Tang\", role = \"aut\", comment = c(ORCID = \"0009-0007-8715-1678\")), person(\"Clayton J.\", \"Rust\", role = \"aut\", comment = c(ORCID = \"0000-0001-5929-0733\")), person(\"John W.\", \"O'Neill\", role = \"aut\", comment = c(ORCID = \"0009-0001-8669-4925\")), person(\"Michael E.\", \"Halkos\", role = \"aut\", comment = c(ORCID = \"0000-0001-9191-7743\")), person(\"Mani A.\", \"Daneshmand\", role = \"aut\", comment = c(ORCID = \"0000-0002-0191-9911\")), person(\"Joshua L.\", \"Chan\", role = \"aut\", comment = c(ORCID = \"0000-0001-7220-561X\")) )",
       "Description": "Generates publication-ready summary tables for clinical research,  supporting descriptive summaries and comparisons across two or three groups.  The package streamlines the analytical workflow by detecting variable types  and applying appropriate statistical tests (Welch t-test, Wilcoxon rank-sum,  Welch ANOVA, Kruskal-Wallis, Chi-squared, or Fisher's exact test). Results are  formatted as 'tibble' objects and can be exported to 'Word' or 'Excel' using the 'officer', 'flextable', and 'writexl' packages. Optional pairwise post-hoc testing for three-group comparisons (Games-Howell and Dunn's test) is available via the 'rstatix' package. Example data are derived from the landmark adjuvant colon cancer trial described in Moertel et al. (1990) <doi:10.1056/NEJM199002083220602>.",
       "License": "MIT + file LICENSE",
       "URL": "https://cran.r-project.org/package=TernTables, https://github.com/jdpreston30/TernTables, https://tern-tables.com/",
       "BugReports": "https://github.com/jdpreston30/TernTables/issues",
       "Encoding": "UTF-8",
-      "RoxygenNote": "7.3.3",
       "Imports": [
         "cli",
         "dplyr (>= 1.0.0)",
-        "epitools",
         "flextable (>= 0.9.0)",
         "magrittr",
         "multcompView",
@@ -455,14 +456,11 @@
       ],
       "LazyData": "true",
       "Config/testthat/edition": "3",
-      "Author": "Joshua D. Preston [aut, cre] (ORCID: <https://orcid.org/0000-0001-9834-3017>), Helen Abadiotakis [aut] (ORCID: <https://orcid.org/0009-0002-8268-927X>), Ailin Tang [aut] (ORCID: <https://orcid.org/0009-0007-8715-1678>), Clayton J. Rust [aut] (ORCID: <https://orcid.org/0000-0001-5929-0733>), Joshua L. Chan [aut] (ORCID: <https://orcid.org/0000-0001-7220-561X>)",
+      "Config/roxygen2/version": "8.1.1",
+      "NeedsCompilation": "no",
+      "Author": "Joshua D. Preston [aut, cre] (ORCID: <https://orcid.org/0000-0001-9834-3017>), Helen Abadiotakis [aut] (ORCID: <https://orcid.org/0009-0002-8268-927X>), Ailin Tang [aut] (ORCID: <https://orcid.org/0009-0007-8715-1678>), Clayton J. Rust [aut] (ORCID: <https://orcid.org/0000-0001-5929-0733>), John W. O'Neill [aut] (ORCID: <https://orcid.org/0009-0001-8669-4925>), Michael E. Halkos [aut] (ORCID: <https://orcid.org/0000-0001-9191-7743>), Mani A. Daneshmand [aut] (ORCID: <https://orcid.org/0000-0002-0191-9911>), Joshua L. Chan [aut] (ORCID: <https://orcid.org/0000-0001-7220-561X>)",
       "Maintainer": "Joshua D. Preston <joshua.preston@emory.edu>",
-      "RemoteType": "github",
-      "RemoteHost": "api.github.com",
-      "RemoteUsername": "jdpreston30",
-      "RemoteRepo": "TernTables",
-      "RemoteRef": "main",
-      "RemoteSha": "9e3bd0c978f41f953a1448c9c0139090906d52a7"
+      "Repository": "CRAN"
     },
     "abind": {
       "Package": "abind",
@@ -645,7 +643,8 @@
       "License": "Unlimited",
       "NeedsCompilation": "no",
       "Author": "Angelo Canty [aut] (author of original code for S), Brian Ripley [aut, trl] (conversion to R, maintainer 1999--2022, author of parallel support), Alessandra R. Brazzale [ctb, cre] (minor bug fixes)",
-      "Repository": "CRAN"
+      "Repository": "RSPM",
+      "Encoding": "UTF-8"
     },
     "broom": {
       "Package": "broom",
@@ -913,8 +912,7 @@
       "NeedsCompilation": "no",
       "Author": "John Fox [aut], Sanford Weisberg [aut], Brad Price [aut, cre], Daniel Adler [ctb], Douglas Bates [ctb], Gabriel Baud-Bovy [ctb], Ben Bolker [ctb], Steve Ellison [ctb], David Firth [ctb], Michael Friendly [ctb], Gregor Gorjanc [ctb], Spencer Graves [ctb], Richard Heiberger [ctb], Pavel Krivitsky [ctb], Rafael Laboissiere [ctb], Martin Maechler [ctb], Georges Monette [ctb], Duncan Murdoch [ctb], Henric Nilsson [ctb], Derek Ogle [ctb], Iain Proctor [ctb], Brian Ripley [ctb], Tom Short [ctb], William Venables [ctb], Steve Walker [ctb], David Winsemius [ctb], Achim Zeileis [ctb], R-Core [ctb]",
       "Maintainer": "Brad Price <brad.price@mail.wvu.edu>",
-      "Repository": "CRAN",
-      "Encoding": "UTF-8"
+      "Repository": "CRAN"
     },
     "carData": {
       "Package": "carData",
@@ -937,8 +935,7 @@
       "NeedsCompilation": "no",
       "Author": "John Fox [aut], Sanford Weisberg [aut], Brad Price [aut, cre]",
       "Maintainer": "Brad Price <brad.price@mail.wvu.edu>",
-      "Repository": "CRAN",
-      "Encoding": "UTF-8"
+      "Repository": "CRAN"
     },
     "cellranger": {
       "Package": "cellranger",
@@ -1863,12 +1860,13 @@
     },
     "gdtools": {
       "Package": "gdtools",
-      "Version": "0.5.0",
+      "Version": "0.6.0",
       "Source": "Repository",
       "Title": "Font Metrics and Font Management Utilities for R Graphics",
-      "Authors@R": "c( person(\"David\", \"Gohel\", , \"david.gohel@ardata.fr\", role = c(\"aut\", \"cre\")), person(\"Hadley\", \"Wickham\", , \"hadley@rstudio.com\", role = \"aut\"), person(\"Lionel\", \"Henry\", , \"lionel@rstudio.com\", role = \"aut\"), person(\"Jeroen\", \"Ooms\", , \"jeroen@berkeley.edu\", role = \"aut\", comment = c(ORCID = \"0000-0002-4035-0289\")), person(\"Yixuan\", \"Qiu\", role = \"ctb\"), person(\"R Core Team\", role = \"cph\", comment = \"Cairo code from X11 device\"), person(\"ArData\", role = \"cph\"), person(\"RStudio\", role = \"cph\") )",
-      "Description": "Compute text metrics (width, ascent, descent) using 'Cairo' and 'FreeType', independently of the active graphic device. Font lookup is delegated to 'systemfonts'. Additional utilities let users register 'Google Fonts' or bundled 'Liberation' fonts, check font availability, and assemble 'htmlDependency' objects so that fonts are correctly embedded in 'Shiny' applications, 'R Markdown' documents, and 'htmlwidgets' outputs such as 'ggiraph'.",
+      "Authors@R": "c( person(\"David\", \"Gohel\", , \"david.gohel@ardata.fr\", role = c(\"aut\", \"cre\")), person(\"Hadley\", \"Wickham\", , \"hadley@rstudio.com\", role = \"aut\"), person(\"Lionel\", \"Henry\", , \"lionel@rstudio.com\", role = \"aut\"), person(\"Jeroen\", \"Ooms\", , \"jeroen@berkeley.edu\", role = \"aut\", comment = c(ORCID = \"0000-0002-4035-0289\")), person(\"Yixuan\", \"Qiu\", role = \"ctb\"), person(\"ArData\", role = \"cph\"), person(\"RStudio\", role = \"cph\"), person(\"The STIX Fonts Project Authors\", role = \"cph\", comment = \"STIX Two Math font, see file COPYRIGHTS\") )",
+      "Description": "Compute text metrics (width, ascent, descent), with or without kerning, from font files with 'FreeType', independently of the active graphic device. Font lookup is delegated to 'systemfonts'. Additional utilities let users register 'Google Fonts', the bundled 'Liberation' fonts or the bundled math font 'STIX Two Math', check font availability, and assemble 'htmlDependency' objects so that fonts are correctly embedded in 'Shiny' applications, 'R Markdown' documents, and 'htmlwidgets' outputs such as 'ggiraph'.",
       "License": "GPL-3 | file LICENSE",
+      "Copyright": "See file COPYRIGHTS",
       "URL": "https://davidgohel.github.io/gdtools/",
       "BugReports": "https://github.com/davidgohel/gdtools/issues",
       "Depends": [
@@ -1877,24 +1875,23 @@
       "Imports": [
         "fontquiver (>= 0.2.0)",
         "htmltools",
-        "Rcpp (>= 0.12.12)",
+        "Rcpp (>= 0.12.16)",
         "systemfonts (>= 1.3.1)",
         "tools"
       ],
       "Suggests": [
         "curl",
         "gfonts",
-        "methods",
         "testthat"
       ],
       "LinkingTo": [
         "Rcpp"
       ],
+      "Config/roxygen2/version": "8.1.1",
       "Encoding": "UTF-8",
-      "RoxygenNote": "7.3.3",
-      "SystemRequirements": "cairo, freetype2, fontconfig",
+      "SystemRequirements": "freetype2",
       "NeedsCompilation": "yes",
-      "Author": "David Gohel [aut, cre], Hadley Wickham [aut], Lionel Henry [aut], Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>), Yixuan Qiu [ctb], R Core Team [cph] (Cairo code from X11 device), ArData [cph], RStudio [cph]",
+      "Author": "David Gohel [aut, cre], Hadley Wickham [aut], Lionel Henry [aut], Jeroen Ooms [aut] (ORCID: <https://orcid.org/0000-0002-4035-0289>), Yixuan Qiu [ctb], ArData [cph], RStudio [cph], The STIX Fonts Project Authors [cph] (STIX Two Math font, see file COPYRIGHTS)",
       "Maintainer": "David Gohel <david.gohel@ardata.fr>",
       "Repository": "CRAN"
     },
@@ -2904,7 +2901,8 @@
       "NeedsCompilation": "no",
       "Author": "Spencer Graves [aut], Hans-Peter Piepho [aut], Luciano Selzer [aut, cre], Sundar Dorai-Raj [ctb]",
       "Maintainer": "Luciano Selzer <luciano.selzer@gmail.com>",
-      "Repository": "CRAN"
+      "Repository": "RSPM",
+      "Encoding": "UTF-8"
     },
     "nlme": {
       "Package": "nlme",
@@ -3133,6 +3131,50 @@
       "NeedsCompilation": "yes",
       "Author": "Philipp Schauberger [aut], Alexander Walker [aut], Luca Braglia [ctb], Joshua Sturm [ctb], Jan Marvin Garbuszus [ctb, cre], Jordan Mark Barbone [ctb] (ORCID: <https://orcid.org/0000-0001-9788-3628>), David Zimmermann [ctb], Reinhold Kainhofer [ctb]",
       "Maintainer": "Jan Marvin Garbuszus <jan.garbuszus@ruhr-uni-bochum.de>",
+      "Repository": "CRAN"
+    },
+    "patchwork": {
+      "Package": "patchwork",
+      "Version": "1.3.2",
+      "Source": "Repository",
+      "Type": "Package",
+      "Title": "The Composer of Plots",
+      "Authors@R": "person(given = \"Thomas Lin\", family = \"Pedersen\", role = c(\"cre\", \"aut\"), email = \"thomasp85@gmail.com\", comment = c(ORCID = \"0000-0002-5147-4711\"))",
+      "Maintainer": "Thomas Lin Pedersen <thomasp85@gmail.com>",
+      "Description": "The 'ggplot2' package provides a strong API for sequentially  building up a plot, but does not concern itself with composition of multiple plots. 'patchwork' is a package that expands the API to allow for  arbitrarily complex composition of plots by, among others, providing  mathematical operators for combining multiple plots. Other packages that try  to address this need (but with a different approach) are 'gridExtra' and  'cowplot'.",
+      "License": "MIT + file LICENSE",
+      "Encoding": "UTF-8",
+      "Imports": [
+        "ggplot2 (>= 3.0.0)",
+        "gtable (>= 0.3.6)",
+        "grid",
+        "stats",
+        "grDevices",
+        "utils",
+        "graphics",
+        "rlang (>= 1.0.0)",
+        "cli",
+        "farver"
+      ],
+      "RoxygenNote": "7.3.2",
+      "URL": "https://patchwork.data-imaginist.com, https://github.com/thomasp85/patchwork",
+      "BugReports": "https://github.com/thomasp85/patchwork/issues",
+      "Suggests": [
+        "knitr",
+        "rmarkdown",
+        "gridGraphics",
+        "gridExtra",
+        "ragg",
+        "testthat (>= 2.1.0)",
+        "vdiffr",
+        "covr",
+        "png",
+        "gt (>= 0.11.0)"
+      ],
+      "VignetteBuilder": "knitr",
+      "Config/Needs/website": "gifski",
+      "NeedsCompilation": "no",
+      "Author": "Thomas Lin Pedersen [cre, aut] (ORCID: <https://orcid.org/0000-0002-5147-4711>)",
       "Repository": "CRAN"
     },
     "pbkrtest": {
@@ -4561,8 +4603,7 @@
       "NeedsCompilation": "yes",
       "Author": "Bernhard Pfaff [aut, cre], Eric Zivot [ctb], Matthieu Stigler [ctb]",
       "Maintainer": "Bernhard Pfaff <bernhard@pfaffikus.de>",
-      "Repository": "CRAN",
-      "Encoding": "UTF-8"
+      "Repository": "CRAN"
     },
     "utf8": {
       "Package": "utf8",
